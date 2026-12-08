@@ -110,7 +110,9 @@ export default function ProfileContent() {
       <div className="transition-all duration-300">
         <div className="flex flex-col gap-16">
           <FadeIn>
-            <p className="leading-relaxed">{profileContent[lang]}</p>
+            <p className="text-fg-primary leading-relaxed">
+              {profileContent[lang]}
+            </p>
           </FadeIn>
           <FadeIn delay={0.1}>
             <InfoSection title="Education" items={educationItems} />

@@ -23,7 +23,9 @@ export const ExternalLink: React.FC<ExternalLinkProps> = ({
         truncate ? "inline-flex items-center max-w-full" : "inline"
       } ${className}`}
     >
-      <span className={truncate ? "truncate" : ""}>{children}</span>
+      <span className={truncate ? "truncate text-inherit" : "text-inherit"}>
+        {children}
+      </span>
       <FiArrowUpRight
         className={`shrink-0 ${
           truncate ? "ml-0.5" : "inline-block ml-0.5 align-middle"
