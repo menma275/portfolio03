@@ -56,6 +56,8 @@ export function YouTubeEmbed({ embedUrl, title }: YouTubeEmbedProps) {
         <img
           src={imgSrc}
           alt={title}
+          loading="lazy"
+          decoding="async"
           onError={handleImgError}
           className="w-full h-full object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100"
         />

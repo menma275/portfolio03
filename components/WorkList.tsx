@@ -96,13 +96,18 @@ const WorkListContent: React.FC = () => {
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4"
       >
         {filteredWorks.map((work, index) => (
-          <FadeIn key={work.id} delay={index * 0.05} className="h-full">
+          <FadeIn
+            key={work.id}
+            delay={Math.min(index, 8) * 0.04}
+            className="h-full"
+          >
             <WorkCard
               id={work.id}
               title={work.title}
               category={work.category}
               imageUrl={work.imageUrl}
               technologies={work.technologies}
+              priority={index < 6}
             />
           </FadeIn>
         ))}

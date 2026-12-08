@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect, ViewTransition } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 interface WorkCardProps {
   id: string;
@@ -9,6 +10,7 @@ interface WorkCardProps {
   category: string;
   imageUrl: string;
   technologies: string[];
+  priority?: boolean;
 }
 
 export const WorkCard: React.FC<WorkCardProps> = ({
@@ -17,6 +19,7 @@ export const WorkCard: React.FC<WorkCardProps> = ({
   category,
   imageUrl,
   technologies,
+  priority = false,
 }) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -35,6 +38,23 @@ export const WorkCard: React.FC<WorkCardProps> = ({
     setIsLoaded(true);
   };
 
+  const imageElement = (
+    <Image
+      ref={imgRef}
+      src={imageUrl}
+      alt={title}
+      width={800}
+      height={600}
+      priority={priority}
+      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1536px) 33vw, 25vw"
+      onLoad={handleLoad}
+      onError={handleError}
+      className={`w-auto h-auto max-w-full max-h-full object-contain rounded-sm ${
+        isLoaded ? "opacity-100" : "opacity-0"
+      }`}
+    />
+  );
+
   return (
     <Link
       href={`/works/${id}`}
@@ -45,30 +65,9 @@ export const WorkCard: React.FC<WorkCardProps> = ({
           {!isLoaded && <div className="absolute inset-0 bg-bg-primary" />}
           <div className="absolute inset-0 flex items-center justify-center">
             {ViewTransition ? (
-              <ViewTransition name={`img-${id}`}>
-                <img
-                  ref={imgRef}
-                  src={imageUrl}
-                  alt={title}
-                  onLoad={handleLoad}
-                  onError={handleError}
-                  className={`max-w-full max-h-full object-contain rounded-sm ${
-                    isLoaded ? "opacity-100" : "opacity-0"
-                  }`}
-                />
-              </ViewTransition>
+              <ViewTransition name={`img-${id}`}>{imageElement}</ViewTransition>
             ) : (
-              <img
-                ref={imgRef}
-                src={imageUrl}
-                alt={title}
-                loading="lazy"
-                onLoad={handleLoad}
-                onError={handleError}
-                className={`max-w-full max-h-full object-contain rounded-sm ${
-                  isLoaded ? "opacity-100" : "opacity-0"
-                }`}
-              />
+              imageElement
             )}
           </div>
         </div>

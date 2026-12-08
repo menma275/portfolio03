@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { HiChevronLeft, HiChevronRight } from "react-icons/hi";
 import { ViewTransition } from "react";
 
@@ -106,18 +107,26 @@ export function Carousel({
             typeof ViewTransition !== "undefined" &&
             !isModalOpen ? (
               <ViewTransition name={`img-${id}`}>
-                <img
+                <Image
                   src={image}
                   alt={`${title} - image ${index + 1}`}
-                  className="max-w-full max-h-full object-contain rounded-lg border-2 md:border-[3px] border-border/50 cursor-zoom-in hover:scale-[1.01] transition-transform duration-300"
+                  width={1200}
+                  height={900}
+                  priority={index === 0}
+                  sizes="(max-width: 768px) 100vw, 736px"
+                  className="w-auto h-auto max-w-full max-h-full object-contain rounded-lg border-2 md:border-[3px] border-border/50 cursor-zoom-in hover:scale-[1.01] transition-transform duration-300"
                   onClick={() => onImageClick?.(index)}
                 />
               </ViewTransition>
             ) : (
-              <img
+              <Image
                 src={image}
                 alt={`${title} - image ${index + 1}`}
-                className="max-w-full max-h-full object-contain rounded-lg border-2 md:border-[3px] border-border/50 cursor-zoom-in hover:scale-[1.01] transition-transform duration-300"
+                width={1200}
+                height={900}
+                priority={index === 0}
+                sizes="(max-width: 768px) 100vw, 736px"
+                className="w-auto h-auto max-w-full max-h-full object-contain rounded-lg border-2 md:border-[3px] border-border/50 cursor-zoom-in hover:scale-[1.01] transition-transform duration-300"
                 onClick={() => onImageClick?.(index)}
               />
             )}

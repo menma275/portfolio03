@@ -16,8 +16,8 @@ export default function NotesPage() {
         <div className="flex flex-col gap-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {posts.map((post, index) => (
-              <FadeIn key={post.slug} delay={index * 0.05}>
-                <NoteCard post={post} />
+              <FadeIn key={post.slug} delay={Math.min(index, 6) * 0.04}>
+                <NoteCard post={post} priority={index < 3} />
               </FadeIn>
             ))}
           </div>

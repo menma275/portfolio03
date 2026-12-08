@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, startTransition } from "react";
+import Image from "next/image";
 import { HazeBackground } from "./HazeBackground";
 import { Carousel } from "./Carousel";
 import { ViewTransition } from "react";
@@ -57,20 +58,28 @@ export function WorkDetailClient({ work }: WorkDetailClientProps) {
             ) : typeof ViewTransition !== "undefined" && !isModalOpen ? (
               <div className="w-full h-full flex items-center justify-center p-4 md:p-12">
                 <ViewTransition name={`img-${work.id}`}>
-                  <img
+                  <Image
                     src={work.imageUrl}
                     alt={work.title}
-                    className="max-w-full max-h-full object-contain rounded-lg border-2 md:border-[3px] border-border/50 cursor-zoom-in hover:scale-[1.01] transition-transform duration-300"
+                    width={1200}
+                    height={900}
+                    priority
+                    sizes="(max-width: 768px) 100vw, 736px"
+                    className="w-auto h-auto max-w-full max-h-full object-contain rounded-lg border-2 md:border-[3px] border-border/50 cursor-zoom-in hover:scale-[1.01] transition-transform duration-300"
                     onClick={() => handleOpenModal(0)}
                   />
                 </ViewTransition>
               </div>
             ) : (
               <div className="w-full h-full flex items-center justify-center p-4 md:p-12">
-                <img
+                <Image
                   src={work.imageUrl}
                   alt={work.title}
-                  className="max-w-full max-h-full object-contain rounded-lg border-2 md:border-[3px] border-border/50 cursor-zoom-in hover:scale-[1.01] transition-transform duration-300"
+                  width={1200}
+                  height={900}
+                  priority
+                  sizes="(max-width: 768px) 100vw, 736px"
+                  className="w-auto h-auto max-w-full max-h-full object-contain rounded-lg border-2 md:border-[3px] border-border/50 cursor-zoom-in hover:scale-[1.01] transition-transform duration-300"
                   onClick={() => handleOpenModal(0)}
                 />
               </div>

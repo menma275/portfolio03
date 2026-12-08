@@ -1,9 +1,23 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { TabNavigation } from "@/components/TabNavigation";
 import { Footer } from "@/components/Footer";
 import { GoogleAnalytics } from "@next/third-parties/google";
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-ibm-plex-mono",
+});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -58,7 +72,10 @@ export default function RootLayout({
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
-    <html lang="ja" className="antialiased">
+    <html
+      lang="ja"
+      className={`${inter.variable} ${ibmPlexMono.variable} antialiased`}
+    >
       <body className="min-h-screen bg-bg-primary">
         {gaId && <GoogleAnalytics gaId={gaId} />}
         <div className="flex flex-col lg:flex-row min-h-screen">

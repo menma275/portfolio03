@@ -39,6 +39,7 @@ export const OGPCard: React.FC<OGPCardProps> = ({ data }) => {
             alt={title || domain}
             className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
             loading="lazy"
+            decoding="async"
           />
         </div>
       )}

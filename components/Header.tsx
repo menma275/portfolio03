@@ -7,7 +7,11 @@ export const Header: React.FC = () => {
     <div className="flex flex-col gap-6 lg:h-full lg:justify-between">
       <div className="flex flex-col gap-6">
         <div className="hidden lg:block">
-          <HeroVideo videoSrc="/river.mp4" imageSrc="/river.jpg" />
+          <HeroVideo
+            videoSrc="/river.mp4"
+            webmSrc="/river.webm"
+            imageSrc="/river.jpg"
+          />
         </div>
         <div className="flex flex-col gap-2">
           <Link href="/" className="hover:opacity-70 transition-opacity">

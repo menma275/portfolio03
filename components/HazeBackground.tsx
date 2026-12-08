@@ -113,9 +113,17 @@ export const HazeBackground = ({ className }: HazeBackgroundProps) => {
     const resolutionLoc = gl.getUniformLocation(program, "uResolution");
     const timeLoc = gl.getUniformLocation(program, "uTime");
 
+    const RESOLUTION_SCALE = 0.35;
+
     const resize = () => {
-      canvas.width = canvas.clientWidth * window.devicePixelRatio;
-      canvas.height = canvas.clientHeight * window.devicePixelRatio;
+      canvas.width = Math.max(
+        1,
+        Math.floor(canvas.clientWidth * RESOLUTION_SCALE),
+      );
+      canvas.height = Math.max(
+        1,
+        Math.floor(canvas.clientHeight * RESOLUTION_SCALE),
+      );
       gl.viewport(0, 0, canvas.width, canvas.height);
     };
 
@@ -133,14 +141,22 @@ export const HazeBackground = ({ className }: HazeBackgroundProps) => {
 
     window.addEventListener("carousel-navigate", handleNavigate);
 
-    let animationId: number;
+    let animationId: number | null = null;
     let lastTime: number | null = null;
     let t = 0;
+    let isInView = true;
+    let isPageVisible = !document.hidden;
+
     const render = (time: number) => {
+      if (!isInView || !isPageVisible) {
+        animationId = null;
+        return;
+      }
+
       if (lastTime === null) {
         lastTime = time;
       }
-      const deltaTime = (time - lastTime) * 0.001;
+      const deltaTime = Math.min((time - lastTime) * 0.001, 0.1);
       lastTime = time;
 
       // Exponential decay towards target speed
@@ -160,12 +176,53 @@ export const HazeBackground = ({ className }: HazeBackgroundProps) => {
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       animationId = requestAnimationFrame(render);
     };
-    animationId = requestAnimationFrame(render);
+
+    const startLoop = () => {
+      if (animationId === null && isInView && isPageVisible) {
+        lastTime = null;
+        animationId = requestAnimationFrame(render);
+      }
+    };
+
+    const stopLoop = () => {
+      if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      }
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      isInView = entry.isIntersecting;
+      if (isInView) {
+        startLoop();
+      } else {
+        stopLoop();
+      }
+    });
+    observer.observe(canvas);
+
+    const handleVisibilityChange = () => {
+      isPageVisible = !document.hidden;
+      if (isPageVisible) {
+        startLoop();
+      } else {
+        stopLoop();
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    startLoop();
 
     return () => {
+      stopLoop();
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("resize", resize);
       window.removeEventListener("carousel-navigate", handleNavigate);
-      cancelAnimationFrame(animationId);
+      gl.deleteBuffer(buffer);
+      gl.deleteProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
     };
   }, []);
 

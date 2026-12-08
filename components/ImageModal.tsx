@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback, ViewTransition } from "react";
+import Image from "next/image";
 import { motion, useIsPresent } from "motion/react";
 import { HiChevronLeft, HiChevronRight, HiX } from "react-icons/hi";
 
@@ -105,18 +106,28 @@ export function ImageModal({
           >
             {workId && typeof ViewTransition !== "undefined" && isPresent ? (
               <ViewTransition name={`img-${workId}`}>
-                <img
+                <Image
                   src={images[currentIndex]}
                   alt={`${title} - modal image ${currentIndex + 1}`}
-                  className="modal-image object-contain rounded-lg border border-border/50"
+                  width={1600}
+                  height={1200}
+                  quality={90}
+                  priority
+                  sizes="90vw"
+                  className="modal-image w-auto h-auto object-contain rounded-lg border border-border/50"
                   onClick={(e) => e.stopPropagation()}
                 />
               </ViewTransition>
             ) : (
-              <img
+              <Image
                 src={images[currentIndex]}
                 alt={`${title} - modal image ${currentIndex + 1}`}
-                className="modal-image object-contain rounded-lg border border-border/50"
+                width={1600}
+                height={1200}
+                quality={90}
+                priority
+                sizes="90vw"
+                className="modal-image w-auto h-auto object-contain rounded-lg border border-border/50"
                 onClick={(e) => e.stopPropagation()}
               />
             )}

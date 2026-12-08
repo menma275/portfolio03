@@ -1,35 +1,42 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ViewTransition } from "react";
 import { PostMetadata } from "@/lib/notes";
 
 interface NoteCardProps {
   post: PostMetadata;
+  priority?: boolean;
 }
 
-export const NoteCard: React.FC<NoteCardProps> = ({ post }) => {
+export const NoteCard: React.FC<NoteCardProps> = ({
+  post,
+  priority = false,
+}) => {
+  const thumbnailImage = post.thumbnail ? (
+    <Image
+      src={post.thumbnail}
+      alt={post.title}
+      fill
+      priority={priority}
+      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+      className="object-cover object-center rounded-lg group-hover:scale-[1.02] transition-transform duration-500"
+    />
+  ) : null;
+
   return (
     <Link
       href={`/notes/${post.slug}`}
       className="group flex flex-col gap-3 bg-bg-secondary hover:opacity-90 border border-transparent hover:border-border transition-all duration-300 rounded-lg overflow-hidden h-full"
     >
-      {post.thumbnail && (
+      {thumbnailImage && (
         <div className="w-full aspect-[16/9] relative overflow-hidden bg-bg-secondary rounded-lg">
           {ViewTransition ? (
             <ViewTransition name={`note-img-${post.slug}`}>
-              <img
-                src={post.thumbnail}
-                alt={post.title}
-                className="object-cover object-center w-full h-full rounded-lg group-hover:scale-[1.02] transition-transform duration-500"
-              />
+              {thumbnailImage}
             </ViewTransition>
           ) : (
-            <img
-              src={post.thumbnail}
-              alt={post.title}
-              className="object-cover object-center w-full h-full rounded-lg group-hover:scale-[1.02] transition-transform duration-500"
-              loading="lazy"
-            />
+            thumbnailImage
           )}
         </div>
       )}

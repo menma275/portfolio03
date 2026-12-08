@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { getPostData, getAllPostSlugs } from "@/lib/notes";
@@ -72,15 +73,29 @@ export default async function NotePostPage({ params }: NotePostProps) {
         (src.startsWith("./") || !src.startsWith("/"))
           ? `/img/notes/${slug}/${src.replace(/^\.\//, "")}`
           : src;
+      const isLocal =
+        typeof resolvedSrc === "string" && resolvedSrc.startsWith("/");
       return (
         <span className="block my-8">
-          <img
-            src={resolvedSrc}
-            alt={alt}
-            className="rounded-lg max-w-full h-auto mx-auto object-contain max-h-[min(100vw-3rem,42rem)]"
-            loading="lazy"
-            {...props}
-          />
+          {isLocal ? (
+            <Image
+              src={resolvedSrc}
+              alt={alt || ""}
+              width={1200}
+              height={900}
+              sizes="(max-width: 768px) 100vw, 672px"
+              className="rounded-lg w-auto h-auto max-w-full mx-auto object-contain max-h-[min(100vw-3rem,42rem)]"
+            />
+          ) : (
+            <img
+              src={resolvedSrc}
+              alt={alt}
+              className="rounded-lg max-w-full h-auto mx-auto object-contain max-h-[min(100vw-3rem,42rem)]"
+              loading="lazy"
+              decoding="async"
+              {...props}
+            />
+          )}
           {alt && (
             <span className="block text-center text-xs text-fg-secondary mt-2">
               {alt}
@@ -216,17 +231,23 @@ export default async function NotePostPage({ params }: NotePostProps) {
           <div className="w-[calc(100%+3rem)] -mx-6 md:w-auto md:mx-0 aspect-16/9 relative overflow-hidden bg-bg-secondary rounded-none md:rounded-xl">
             {ViewTransition ? (
               <ViewTransition name={`note-img-${slug}`}>
-                <img
+                <Image
                   src={post.thumbnail}
                   alt={post.title}
-                  className="object-cover object-center w-full h-full rounded-none md:rounded-xl"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 672px"
+                  className="object-cover object-center rounded-none md:rounded-xl"
                 />
               </ViewTransition>
             ) : (
-              <img
+              <Image
                 src={post.thumbnail}
                 alt={post.title}
-                className="object-cover object-center w-full h-full rounded-none md:rounded-xl"
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 672px"
+                className="object-cover object-center rounded-none md:rounded-xl"
               />
             )}
             {/* Blur overlay (from bottom to center: blur to sharp) */}
