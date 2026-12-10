@@ -8,12 +8,15 @@ import { ViewTransition } from "react";
 import { Work } from "../data/works";
 import { ImageModal } from "./ImageModal";
 import { AnimatePresence } from "motion/react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 interface WorkDetailClientProps {
   work: Work;
 }
 
 export function WorkDetailClient({ work }: WorkDetailClientProps) {
+  const { lang } = useLanguage();
+  const workTitle = work.title[lang];
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -48,7 +51,7 @@ export function WorkDetailClient({ work }: WorkDetailClientProps) {
             {work.images && work.images.length > 1 ? (
               <Carousel
                 images={work.images}
-                title={work.title}
+                title={workTitle}
                 id={work.id}
                 onImageClick={handleOpenModal}
                 isModalOpen={isModalOpen}
@@ -60,7 +63,7 @@ export function WorkDetailClient({ work }: WorkDetailClientProps) {
                 <ViewTransition name={`img-${work.id}`}>
                   <Image
                     src={work.imageUrl}
-                    alt={work.title}
+                    alt={workTitle}
                     width={1200}
                     height={900}
                     priority
@@ -74,7 +77,7 @@ export function WorkDetailClient({ work }: WorkDetailClientProps) {
               <div className="w-full h-full flex items-center justify-center p-4 md:p-12">
                 <Image
                   src={work.imageUrl}
-                  alt={work.title}
+                  alt={workTitle}
                   width={1200}
                   height={900}
                   priority
@@ -95,7 +98,7 @@ export function WorkDetailClient({ work }: WorkDetailClientProps) {
             images={images}
             currentIndex={carouselIndex}
             onChangeIndex={setCarouselIndex}
-            title={work.title}
+            title={workTitle}
             workId={work.id}
           />
         )}

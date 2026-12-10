@@ -2,15 +2,11 @@
 
 import { InfoSection } from "@/components/InfoSection";
 import { FadeIn } from "@/components/FadeIn";
-import { useState } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
 import { education, experiences, awards, exhibitions } from "@/data";
 
 export default function ProfileContent() {
-  const [lang, setLang] = useState<"ja" | "en">("ja");
-
-  const toggleLang = () => {
-    setLang((prev) => (prev === "ja" ? "en" : "ja"));
-  };
+  const { lang } = useLanguage();
 
   const profileContent = {
     ja: (
@@ -79,34 +75,6 @@ export default function ProfileContent() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex justify-start">
-        <button
-          onClick={toggleLang}
-          className="text-xs font-mono text-fg-secondary cursor-pointer group"
-        >
-          {lang === "ja" ? (
-            <p>
-              <span className="text-fg-primary group-hover:text-fg-secondary">
-                JA
-              </span>
-              <span> / </span>
-              <span className="text-fg-secondary group-hover:text-fg-primary">
-                EN
-              </span>
-            </p>
-          ) : (
-            <p>
-              <span className="text-fg-secondary group-hover:text-fg-primary">
-                JA
-              </span>
-              <span> / </span>
-              <span className="text-fg-primary group-hover:text-fg-secondary">
-                EN
-              </span>
-            </p>
-          )}
-        </button>
-      </div>
       <div className="transition-all duration-300">
         <div className="flex flex-col gap-16">
           <FadeIn>

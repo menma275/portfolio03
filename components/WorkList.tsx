@@ -7,6 +7,7 @@ import { WorkCard } from "./WorkCard";
 import { FadeIn } from "./FadeIn";
 import { motion } from "motion/react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const CATEGORY_MAP: Record<string, string> = {
   "Web Application": "webapp",
@@ -43,6 +44,7 @@ const WorkListContent: React.FC = () => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const { lang } = useLanguage();
 
   const queryCategory = searchParams.get("category");
   const selectedCategory = getCategoryFromQueryParam(queryCategory);
@@ -103,7 +105,7 @@ const WorkListContent: React.FC = () => {
           >
             <WorkCard
               id={work.id}
-              title={work.title}
+              title={work.title[lang]}
               category={work.category}
               imageUrl={work.imageUrl}
               technologies={work.technologies}

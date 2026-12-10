@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { TabNavigation } from "@/components/TabNavigation";
 import { Footer } from "@/components/Footer";
+import { LanguageProvider } from "@/components/LanguageProvider";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 const inter = Inter({
@@ -78,23 +79,25 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-bg-primary">
         {gaId && <GoogleAnalytics gaId={gaId} />}
-        <div className="flex flex-col lg:flex-row min-h-screen">
-          <div className="sticky top-0 z-50 lg:contents bg-bg-primary">
-            <aside className="w-full lg:w-80 lg:h-screen p-6 lg:p-8 shrink-0 lg:sticky lg:top-0 lg:overflow-y-auto bg-bg-primary z-40 lg:flex lg:flex-col">
-              <Header />
-            </aside>
-            <div className="lg:hidden">
-              <TabNavigation />
+        <LanguageProvider>
+          <div className="flex flex-col lg:flex-row min-h-screen">
+            <div className="sticky top-0 z-50 lg:contents bg-bg-primary">
+              <aside className="w-full lg:w-80 lg:h-screen p-6 lg:p-8 shrink-0 lg:sticky lg:top-0 lg:overflow-y-auto bg-bg-primary z-40 lg:flex lg:flex-col">
+                <Header />
+              </aside>
+              <div className="lg:hidden">
+                <TabNavigation />
+              </div>
             </div>
+            <main className="flex-1 flex flex-col min-w-0">
+              <div className="hidden lg:block sticky top-0 z-50">
+                <TabNavigation />
+              </div>
+              <div className="flex-1 p-6 lg:p-8 lg:pt-0 pt-0">{children}</div>
+              <Footer />
+            </main>
           </div>
-          <main className="flex-1 flex flex-col min-w-0">
-            <div className="hidden lg:block sticky top-0 z-50">
-              <TabNavigation />
-            </div>
-            <div className="flex-1 p-6 lg:p-8 lg:pt-0 pt-0">{children}</div>
-            <Footer />
-          </main>
-        </div>
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -11,7 +11,10 @@ export type WorkCategory = (typeof categories)[number];
 
 export interface Work {
   id: string;
-  title: string;
+  title: {
+    ja: string;
+    en: string;
+  };
   category: WorkCategory | string;
   description: string;
   imageUrl: string;
@@ -34,7 +37,10 @@ export interface Work {
 export const works: Work[] = [
   {
     id: "specimens-of-daily-actions",
-    title: "生活所作標本 / Specimens of Daily Actions",
+    title: {
+      ja: "生活所作標本",
+      en: "Specimens of Daily Actions",
+    },
     category: "Graphic Design",
     description: "Field Recording Album & Archive",
     imageUrl: "/img/specimens-of-daily-actions/01.jpg",
@@ -63,7 +69,10 @@ export const works: Work[] = [
   },
   {
     id: "michi",
-    title: "michi - Moon Media Gallery",
+    title: {
+      ja: "michi - Moon Media Gallery",
+      en: "michi - Moon Media Gallery",
+    },
     category: "Web Application",
     description: "Digital Media Gallery based on Moon Phases",
     imageUrl: "/img/michi/01.png",
@@ -88,7 +97,10 @@ export const works: Work[] = [
   },
   {
     id: "createdat",
-    title: "createdAt: ",
+    title: {
+      ja: "createdAt: ",
+      en: "createdAt: ",
+    },
     category: "Hardware & Electronics",
     description: "Generative Art Device using e-paper",
     imageUrl: "/img/createdat/01.jpg",
@@ -119,7 +131,10 @@ export const works: Work[] = [
   },
   {
     id: "turnie",
-    title: "turnie - StreetPass Device",
+    title: {
+      ja: "turnie - StreetPass Device",
+      en: "turnie - StreetPass Device",
+    },
     category: "Hardware & Electronics",
     description: "StreetPass Device for Fleeting Connections",
     imageUrl: "/img/turnie/01.jpg",
@@ -144,8 +159,10 @@ export const works: Work[] = [
   },
   {
     id: "ge2026",
-    title:
-      "インダストリアルアート学科・学域 卒業・修了制作研究展2026 Webサイト",
+    title: {
+      ja: "インダストリアルアート学科・学域 卒業・修了制作研究展2026 Webサイト",
+      en: "Department of Industrial Art Graduation Exhibition 2026 Website",
+    },
     category: "Web Site",
     description: "Official website for the Graduation Exhibition 2026",
     imageUrl: "/img/ge2026/01.jpeg",
@@ -170,7 +187,7 @@ export const works: Work[] = [
   },
   {
     id: "plotchat",
-    title: "plotchat",
+    title: { ja: "plotchat", en: "plotchat" },
     category: "Interactive Art",
     description: "AI Chatbot using Pen Plotter and Paper",
     imageUrl: "/img/plotchat/01.jpg",
@@ -197,7 +214,10 @@ export const works: Work[] = [
   },
   {
     id: "inpraiseofshadows",
-    title: "In Praise of Shadows - Book Cover",
+    title: {
+      ja: "In Praise of Shadows - Book Cover",
+      en: "In Praise of Shadows - Book Cover",
+    },
     category: "Graphic Design",
     description: "Book Cover Design",
     imageUrl: "/img/inpraiseofshadows/01.png",
@@ -216,7 +236,7 @@ export const works: Work[] = [
   },
   {
     id: "moss",
-    title: "Moss",
+    title: { ja: "Moss", en: "Moss" },
     category: "Web Application",
     description: "Hack1 Grand Prix",
     imageUrl: "/img/moss/01.png",
@@ -236,7 +256,7 @@ export const works: Work[] = [
   },
   {
     id: "flow-album",
-    title: "Flow Album",
+    title: { ja: "Flow Album", en: "Flow Album" },
     category: "Web Application",
     description: "Photo album using 3D space",
     imageUrl: "/img/flow-album/01.png",
@@ -260,7 +280,7 @@ export const works: Work[] = [
   },
   {
     id: "spotify_analyzer",
-    title: "Spotify Analyzer",
+    title: { ja: "Spotify Analyzer", en: "Spotify Analyzer" },
     category: "Web Application",
     description: "Analyzer for Spotify",
     imageUrl: "/img/spotify_analyzer/01.png",
@@ -280,7 +300,7 @@ export const works: Work[] = [
   },
   {
     id: "somokuto",
-    title: "草木塔",
+    title: { ja: "草木塔", en: "Sōmoku-tō" },
     category: "Web Application",
     description: "Website for read 草木塔",
     imageUrl: "/img/somokuto/01.png",
@@ -300,7 +320,7 @@ export const works: Work[] = [
   },
   {
     id: "imdb_notion",
-    title: "IMDb to Notion",
+    title: { ja: "IMDb to Notion", en: "IMDb to Notion" },
     category: "Web Application",
     description: "Chrome Extension for IMDb to Notion",
     imageUrl: "/img/imdbtonotion/01.png",
@@ -320,7 +340,10 @@ export const works: Work[] = [
   },
   {
     id: "proofofx_shibuya",
-    title: "Proof of X in DIG SHIBUYA",
+    title: {
+      ja: "Proof of X in DIG SHIBUYA",
+      en: "Proof of X in DIG SHIBUYA",
+    },
     category: "Web Site",
     description: "Website for Blockchain event",
     imageUrl: "/img/proofofx_shibuya/01.png",
@@ -340,7 +363,7 @@ export const works: Work[] = [
   },
   {
     id: "mojitoodoru",
-    title: "もじとおどる",
+    title: { ja: "もじとおどる", en: "Moji to Odoru" },
     category: "Web Site",
     description: "Website for our own ZINE",
     imageUrl: "/img/mojitoodoru/01.png",
@@ -364,7 +387,7 @@ export const works: Work[] = [
   },
   {
     id: "gundi",
-    title: "Gundi",
+    title: { ja: "Gundi", en: "Gundi" },
     category: "Web Application",
     description: "Decentralized Chat Space",
     imageUrl: "/img/gundi/01.png",
@@ -383,7 +406,7 @@ export const works: Work[] = [
   },
   {
     id: "converse",
-    title: "conVerse",
+    title: { ja: "conVerse", en: "conVerse" },
     category: "Web Application",
     description: "The project that preceded Gundi",
     imageUrl: "/img/converse/01.png",
@@ -402,7 +425,7 @@ export const works: Work[] = [
   },
   {
     id: "nove2023",
-    title: "有機的、無機的。",
+    title: { ja: "有機的、無機的。", en: "Organic and Inorganic" },
     category: "Web Site",
     description: "Website for our own exhibition",
     imageUrl: "/img/nove2023/01.png",
@@ -426,7 +449,7 @@ export const works: Work[] = [
   },
   {
     id: "proofofx_2023",
-    title: "Proof of X 2023",
+    title: { ja: "Proof of X 2023", en: "Proof of X 2023" },
     category: "Web Site",
     description: "Website for Blockchain event",
     imageUrl: "/img/proofofx_2023/01.png",
@@ -446,7 +469,7 @@ export const works: Work[] = [
   },
   {
     id: "archetype",
-    title: "archeType",
+    title: { ja: "archeType", en: "archeType" },
     category: "Interactive Art",
     description: "Interactive Art on the Web",
     imageUrl: "/img/archetype/01.png",
@@ -470,7 +493,7 @@ export const works: Work[] = [
   },
   {
     id: "soundscape",
-    title: "Soundscape",
+    title: { ja: "Soundscape", en: "Soundscape" },
     category: "Interactive Art",
     description: "Sound Visualization Installation Art",
     imageUrl: "/img/soundscape/01.png",
@@ -489,7 +512,7 @@ export const works: Work[] = [
   },
   {
     id: "enlightnment",
-    title: "enLightnment",
+    title: { ja: "enLightnment", en: "enLightnment" },
     category: "Interactive Art",
     description: 'Interactive Art for "not moving"',
     imageUrl: "/img/enlightnment/01.png",
@@ -508,7 +531,7 @@ export const works: Work[] = [
   },
   {
     id: "ephemeral",
-    title: "ephemeral",
+    title: { ja: "ephemeral", en: "ephemeral" },
     category: "Generative Art",
     description: "Generative Art published on fxhash",
     imageUrl: "/img/ephemeral/01.png",
@@ -517,7 +540,7 @@ export const works: Work[] = [
   },
   {
     id: "cube",
-    title: "cube",
+    title: { ja: "cube", en: "cube" },
     category: "Generative Art",
     description: "Generative Art published on fxhash",
     imageUrl: "/img/cube/01.png",
@@ -526,7 +549,7 @@ export const works: Work[] = [
   },
   {
     id: "melt",
-    title: "melt",
+    title: { ja: "melt", en: "melt" },
     category: "Generative Art",
     description: "Generative Art published on fxhash",
     imageUrl: "/img/melt/01.png",
@@ -535,7 +558,7 @@ export const works: Work[] = [
   },
   {
     id: "round",
-    title: "round",
+    title: { ja: "round", en: "round" },
     category: "Generative Art",
     description: "Generative Art published on fxhash",
     imageUrl: "/img/round/01.png",
@@ -544,7 +567,7 @@ export const works: Work[] = [
   },
   {
     id: "tile",
-    title: "tile",
+    title: { ja: "tile", en: "tile" },
     category: "Generative Art",
     description: "Generative Art published on fxhash",
     imageUrl: "/img/tile/01.png",
@@ -553,7 +576,7 @@ export const works: Work[] = [
   },
   {
     id: "pack",
-    title: "pack",
+    title: { ja: "pack", en: "pack" },
     category: "Generative Art",
     description: "Generative Art published on fxhash",
     imageUrl: "/img/pack/01.png",
@@ -562,7 +585,7 @@ export const works: Work[] = [
   },
   {
     id: "line",
-    title: "line",
+    title: { ja: "line", en: "line" },
     category: "Generative Art",
     description: "Generative Art published on fxhash",
     imageUrl: "/img/line/01.png",
@@ -571,7 +594,7 @@ export const works: Work[] = [
   },
   {
     id: "quarter",
-    title: "quarter",
+    title: { ja: "quarter", en: "quarter" },
     category: "Generative Art",
     description: "Generative Art published on fxhash",
     imageUrl: "/img/quarter/01.png",
@@ -580,7 +603,7 @@ export const works: Work[] = [
   },
   {
     id: "overlap",
-    title: "overlap",
+    title: { ja: "overlap", en: "overlap" },
     category: "Generative Art",
     description: "Generative Art published on fxhash",
     imageUrl: "/img/overlap/01.png",
@@ -589,7 +612,7 @@ export const works: Work[] = [
   },
   {
     id: "arc",
-    title: "arc",
+    title: { ja: "arc", en: "arc" },
     category: "Generative Art",
     description: "Generative Art published on fxhash",
     imageUrl: "/img/arc/01.png",
@@ -598,7 +621,7 @@ export const works: Work[] = [
   },
   {
     id: "cell",
-    title: "cell",
+    title: { ja: "cell", en: "cell" },
     category: "Generative Art",
     description: "Generative Art published on fxhash",
     imageUrl: "/img/cell/01.png",
@@ -607,7 +630,7 @@ export const works: Work[] = [
   },
   {
     id: "link",
-    title: "link",
+    title: { ja: "link", en: "link" },
     category: "Generative Art",
     description: "Generative Art published on fxhash",
     imageUrl: "/img/link/01.png",
@@ -616,7 +639,7 @@ export const works: Work[] = [
   },
   {
     id: "frame",
-    title: "frame",
+    title: { ja: "frame", en: "frame" },
     category: "Generative Art",
     description: "Generative Art published on fxhash",
     imageUrl: "/img/frame/01.png",
@@ -625,7 +648,7 @@ export const works: Work[] = [
   },
   {
     id: "pinch",
-    title: "pinch",
+    title: { ja: "pinch", en: "pinch" },
     category: "Generative Art",
     description: "Generative Art published on fxhash",
     imageUrl: "/img/pinch/01.png",
@@ -634,7 +657,7 @@ export const works: Work[] = [
   },
   {
     id: "flow",
-    title: "flow",
+    title: { ja: "flow", en: "flow" },
     category: "Generative Art",
     description: "Generative Art published on fxhash",
     imageUrl: "/img/flow/01.png",
@@ -643,7 +666,7 @@ export const works: Work[] = [
   },
   {
     id: "flare",
-    title: "flare",
+    title: { ja: "flare", en: "flare" },
     category: "Generative Art",
     description: "Generative Art published on fxhash",
     imageUrl: "/img/flare/01.png",
