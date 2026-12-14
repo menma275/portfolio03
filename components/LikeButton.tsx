@@ -4,6 +4,7 @@ import { useState, useEffect, startTransition } from "react";
 import { AiFillHeart, AiOutlineHeart } from "react-icons/ai";
 import { motion, AnimatePresence } from "motion/react";
 import { incrementLike, getLikes } from "@/actions/likes";
+import { triggerHaptic } from "@/lib/haptics";
 
 interface LikeButtonProps {
   workId: string;
@@ -39,7 +40,7 @@ export function LikeButton({ workId, onLike }: LikeButtonProps) {
     if (hasLiked) return;
 
     // Haptic feedback
-    navigator?.vibrate?.(5);
+    triggerHaptic();
 
     // Optimistic update
     const newLikes = likes + 1;

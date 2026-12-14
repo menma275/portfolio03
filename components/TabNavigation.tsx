@@ -8,6 +8,7 @@ import { motion } from "motion/react";
 import { getPostTitle } from "@/actions/notes";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { useLanguage } from "@/components/LanguageProvider";
+import { triggerHaptic } from "@/lib/haptics";
 
 const CATEGORY_MAP: Record<string, string> = {
   "Web Application": "webapp",
@@ -37,7 +38,7 @@ export const TabNavigation: React.FC = () => {
   }, [pathname]);
 
   const handleClick = (path: string) => {
-    navigator?.vibrate?.(5);
+    triggerHaptic();
     if (pathname === path) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -108,7 +109,7 @@ export const TabNavigation: React.FC = () => {
               <span className="hidden lg:inline text-fg-secondary">/</span>
               <Link
                 href={`/?category=${getQueryParamFromCategory(work.category)}`}
-                onClick={() => navigator?.vibrate?.(5)}
+                onClick={() => triggerHaptic()}
                 className="hidden lg:inline cursor-pointer text-fg-secondary hover:text-fg-primary transition-all relative"
               >
                 {work.category}

@@ -2,12 +2,13 @@
 
 import React from "react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { triggerHaptic } from "@/lib/haptics";
 
 export const LanguageToggle: React.FC = () => {
   const { lang, toggleLang } = useLanguage();
 
   const handleClick = () => {
-    navigator?.vibrate?.(5);
+    triggerHaptic();
     toggleLang();
   };
 

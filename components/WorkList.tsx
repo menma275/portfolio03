@@ -8,6 +8,7 @@ import { FadeIn } from "./FadeIn";
 import { motion } from "motion/react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { useLanguage } from "@/components/LanguageProvider";
+import { triggerHaptic } from "@/lib/haptics";
 
 const CATEGORY_MAP: Record<string, string> = {
   "Web Application": "webapp",
@@ -52,7 +53,7 @@ const WorkListContent: React.FC = () => {
   const categories = ["All", ...workCategories];
 
   const handleCategoryChange = (category: string) => {
-    navigator?.vibrate?.(5);
+    triggerHaptic();
     const queryVal = getQueryParamFromCategory(category);
     const query = category === "All" ? "" : `?category=${queryVal}`;
     router.push(`${pathname}${query}`, { scroll: false });

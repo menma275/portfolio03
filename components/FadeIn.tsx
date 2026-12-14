@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { ReactNode } from "react";
+import { triggerHaptic } from "@/lib/haptics";
 
 interface FadeInProps {
   children: ReactNode;
@@ -15,7 +16,7 @@ export function FadeIn({ children, delay = 0, className }: FadeInProps) {
       className={className}
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      onAnimationStart={() => navigator?.vibrate?.(5)}
+      onAnimationStart={() => triggerHaptic()}
       transition={{
         duration: 0.5,
         delay: delay,

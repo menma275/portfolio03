@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback, ViewTransition } from "react";
 import Image from "next/image";
 import { motion, useIsPresent } from "motion/react";
 import { HiChevronLeft, HiChevronRight, HiX } from "react-icons/hi";
+import { triggerHaptic } from "@/lib/haptics";
 
 interface ImageModalProps {
   onClose: () => void;
@@ -26,17 +27,17 @@ export function ImageModal({
   const [isFirstRender, setIsFirstRender] = useState(true);
 
   const handlePrev = useCallback(() => {
-    navigator?.vibrate?.(5);
+    triggerHaptic();
     onChangeIndex(currentIndex === 0 ? images.length - 1 : currentIndex - 1);
   }, [images.length, currentIndex, onChangeIndex]);
 
   const handleNext = useCallback(() => {
-    navigator?.vibrate?.(5);
+    triggerHaptic();
     onChangeIndex(currentIndex === images.length - 1 ? 0 : currentIndex + 1);
   }, [images.length, currentIndex, onChangeIndex]);
 
   const handleClose = useCallback(() => {
-    navigator?.vibrate?.(5);
+    triggerHaptic();
     onClose();
   }, [onClose]);
 
