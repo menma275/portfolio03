@@ -1,9 +1,5 @@
 @import "tailwindcss";
 
-@view-transition {
-  navigation: auto;
-}
-
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 0.5s;
@@ -150,4 +146,9 @@ react-view-transition {
 @utility animate-overlay-fade-in {
   opacity: 0;
   animation: overlay-fade-in 1.8s ease-out 0.5s forwards;
+}
+
+/* Size container so FitImage can fill the available area */
+.fit-image-box {
+  container-type: size;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { FitImage } from "./FitImage";
 import { HiChevronLeft, HiChevronRight } from "react-icons/hi";
 import { ViewTransition } from "react";
 
@@ -101,13 +101,13 @@ export function Carousel({
         {images.map((image, index) => (
           <div
             key={index}
-            className="w-full h-full shrink-0 flex items-center justify-center p-4 md:p-12"
+            className="w-full h-full shrink-0 flex items-center justify-center p-4 md:p-12 fit-image-box"
           >
             {index === currentIndex &&
             typeof ViewTransition !== "undefined" &&
             !isModalOpen ? (
               <ViewTransition name={`img-${id}`}>
-                <Image
+                <FitImage
                   src={image}
                   alt={`${title} - image ${index + 1}`}
                   width={1200}
@@ -119,7 +119,7 @@ export function Carousel({
                 />
               </ViewTransition>
             ) : (
-              <Image
+              <FitImage
                 src={image}
                 alt={`${title} - image ${index + 1}`}
                 width={1200}

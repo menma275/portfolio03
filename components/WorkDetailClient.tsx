@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, startTransition } from "react";
-import Image from "next/image";
+import { FitImage } from "./FitImage";
 import { HazeBackground } from "./HazeBackground";
 import { Carousel } from "./Carousel";
 import { ViewTransition } from "react";
@@ -59,9 +59,9 @@ export function WorkDetailClient({ work }: WorkDetailClientProps) {
                 onChangeIndex={setCarouselIndex}
               />
             ) : typeof ViewTransition !== "undefined" && !isModalOpen ? (
-              <div className="w-full h-full flex items-center justify-center p-4 md:p-12">
+              <div className="w-full h-full flex items-center justify-center p-4 md:p-12 fit-image-box">
                 <ViewTransition name={`img-${work.id}`}>
-                  <Image
+                  <FitImage
                     src={work.imageUrl}
                     alt={workTitle}
                     width={1200}
@@ -74,8 +74,8 @@ export function WorkDetailClient({ work }: WorkDetailClientProps) {
                 </ViewTransition>
               </div>
             ) : (
-              <div className="w-full h-full flex items-center justify-center p-4 md:p-12">
-                <Image
+              <div className="w-full h-full flex items-center justify-center p-4 md:p-12 fit-image-box">
+                <FitImage
                   src={work.imageUrl}
                   alt={workTitle}
                   width={1200}
