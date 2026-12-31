@@ -34,13 +34,21 @@ export async function generateMetadata({
     };
   }
 
+  const images = post.thumbnail ? [post.thumbnail] : [];
+
   return {
     title: post.title,
     description: post.excerpt,
     openGraph: {
       title: post.title,
       description: post.excerpt,
-      images: post.thumbnail ? [{ url: post.thumbnail }] : [],
+      images: images.map((url) => ({ url })),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images,
     },
   };
 }
