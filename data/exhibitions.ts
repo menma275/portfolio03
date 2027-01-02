@@ -9,6 +9,23 @@ export interface Exhibition {
 
 export const exhibitions: Exhibition[] = [
   {
+    id: "9",
+    date: "2026/12",
+    title: {
+      ja: "INTERNATIONAL STUDENTS CREATIVE AWARD 2026",
+      en: "INTERNATIONAL STUDENTS CREATIVE AWARD 2026",
+    },
+    description: {
+      ja: "ナレッジキャピタル主催の国際学生クリエイティブアワードの受賞・ノミネート作品展示会",
+      en: "Exhibition of nominated and award-winning works from the international student creative award organized by Knowledge Capital",
+    },
+    role: {
+      ja: "作品展示",
+      en: "Work Exhibition",
+    },
+    url: "https://kc-i.jp/activity/award/isca/2026/",
+  },
+  {
     id: "7",
     date: "2026/09",
     title: {
