@@ -4,7 +4,6 @@ import React, {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useSyncExternalStore,
 } from "react";
 
@@ -76,10 +75,6 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({
     getStoredLang,
     getServerSnapshot,
   );
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
 
   const setLang = useCallback((next: Language) => {
     writeLang(next);
